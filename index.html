@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Для тебя</title>
+    <title>С нивим гидом</title>
     <style>
         body {
             margin: 0;
@@ -28,49 +28,38 @@
             white-space: pre;
             color: #00ff41;
             text-shadow: 0 0 6px rgba(0, 255, 65, 0.7);
+            font-size: clamp(4.5px, 1.5vw, 9px);
         }
 
-        #heart {
-            /* Уменьшено в 3 раза */
-            font-size: clamp(3px, 0.95vw, 5px);
-        }
-
-        #text {
-            font-size: clamp(3.5px, 1.1vw, 7px);
-            margin-top: 12px;
+        #line2 {
+            margin-top: 16px;
         }
     </style>
 </head>
 <body>
 
-    <pre id="heart"></pre>
-    <pre id="text"></pre>
+    <pre id="line1"></pre>
+    <pre id="line2"></pre>
 
     <script>
         const chars = '0123456789@#$%&*+=-<>?/\\~^!';
 
-        // Контур большого сердца
-        const heartMap = [
-            "   00000     00000   ",
-            " 00     00 00     00 ",
-            "00       000       00",
-            "00        0        00",
-            "00                 00",
-            " 00               00 ",
-            "  00             00  ",
-            "    00         00    ",
-            "      00     00      ",
-            "        00 00        ",
-            "          0          "
+        // Первая строка: С НИВИМ
+        const line1Map = [
+            " 000   0   0 0   0 0000  0   0   0   0",
+            "0      0   0 0  00 0   0 0  00   00 00",
+            "0      00000 0 0 0 0000  0 0 0   0 0 0",
+            "0      0   0 00  0 0   0 00  0   0   0",
+            " 000   0   0 0   0 0000  0   0   0   0"
         ];
 
-        // Текст: ТУПАЯ и маленькое сердечко в конце
-        const textMap = [
-            "00000 0   0 00000  000   0000     0 0 ",
-            "  0   0   0 0   0 0   0 0   0    00000",
-            "  0   00000 0   0 00000  0000    00000",
-            "  0       0 0   0 0   0   0 0     000 ",
-            "  0   00000 0   0 0   0 00  0      0  "
+        // Вторая строка: ГИДОМ
+        const line2Map = [
+            "00000 0   0  000   000   0   0",
+            "0     0  00  0 0  0   0  00 00",
+            "0     0 0 0  0 0  0   0  0 0 0",
+            "0     00  0 00000 0   0  0   0",
+            "0     0   0 0   0  000   0   0"
         ];
 
         function fillWithRandomChars(map) {
@@ -81,8 +70,8 @@
             ).join('\n');
         }
 
-        document.getElementById('heart').textContent = fillWithRandomChars(heartMap);
-        document.getElementById('text').textContent = fillWithRandomChars(textMap);
+        document.getElementById('line1').textContent = fillWithRandomChars(line1Map);
+        document.getElementById('line2').textContent = fillWithRandomChars(line2Map);
     </script>
 </body>
 </html>
