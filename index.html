@@ -1,1 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Для тебя ❤️</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 10px;
+            background-color: #000000;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            box-sizing: border-box;
+            overflow: hidden;
+            font-family: 'Courier New', Courier, monospace;
+        }
 
+        pre {
+            margin: 0;
+            line-height: 1.05;
+            font-weight: bold;
+            user-select: none;
+            text-align: center;
+            white-space: pre;
+        }
+
+        #heart {
+            color: #ff1e56;
+            /* Размер автоматически подстраивается под экран телефона */
+            font-size: clamp(11px, 3.8vw, 22px);
+            text-shadow: 0 0 8px #ff1e56, 0 0 20px #ff0040;
+            animation: pulse 1.2s infinite ease-in-out;
+        }
+
+        #text {
+            color: #ff6b8b;
+            /* Ширина надписи строго вписывается в экран телефона */
+            font-size: clamp(5.5px, 1.85vw, 14px);
+            margin-top: 30px;
+            text-shadow: 0 0 6px #ff1e56;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.06); }
+        }
+    </style>
+</head>
+<body>
+
+    <pre id="heart"></pre>
+    <pre id="text"></pre>
+
+    <script>
+        const chars = '0123456789@#$%&*+=-<>?/\\~^!';
+
+        const heartMap = [
+            "   00000     00000   ",
+            " 000000000 000000000 ",
+            "000000000000000000000",
+            "000000000000000000000",
+            "000000000000000000000",
+            " 0000000000000000000 ",
+            "  00000000000000000  ",
+            "    0000000000000    ",
+            "      000000000      ",
+            "        00000        ",
+            "          0          "
+        ];
+
+        const textMap = [
+            "00000 0   0   0   0 0  0 00000   0   0 0000   000  0000  0 0   0 0   0  000  0000 ",
+            "  0   0   0   00 00 0  0 0       0   0 0   0 0   0 0   0 0 0   0 0   0 0     0   0",
+            "  0   000 0   0 0 0 0000 0000    00000 0000  00000 0000  0 0 0 0 0000  0     0000 ",
+            "  0   0 0 0   0   0 0  0 0       0   0 0     0   0 0   0 0 0 0 0 0   0 0     0  0 ",
+            "  0   000 0   0   0 0  0 00000   0   0 0     0   0 0000  0 00000 0000   000  0   0"
+        ];
+
+        function fillWithRandomChars(map) {
+            return map.map(row =>
+                row.split('').map(cell =>
+                    cell === '0' ? chars[Math.floor(Math.random() * chars.length)] : ' '
+                ).join('')
+            ).join('\n');
+        }
+
+        function update() {
+            document.getElementById('heart').textContent = fillWithRandomChars(heartMap);
+            document.getElementById('text').textContent = fillWithRandomChars(textMap);
+        }
+
+        update();
+        setInterval(update, 120);
+    </script>
+</body>
+</html>
